@@ -1,0 +1,74 @@
+name: Build THE UNSEEN
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "THE_UNSEEN_BP/**"
+      - "THE_UNSEEN_RP/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate pack manifests and assets
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          bp = Path("THE_UNSEEN_BP")
+          rp = Path("THE_UNSEEN_RP")
+          b = json.loads((bp / "manifest.json").read_text())
+          r = json.loads((rp / "manifest.json").read_text())
+
+          assert b["format_version"] == 2
+          assert r["format_version"] == 2
+          assert b["dependencies"][0]["uuid"] == r["header"]["uuid"]
+          assert b["dependencies"][0]["version"] == r["header"]["version"]
+          assert b["header"]["min_engine_version"] == r["header"]["min_engine_version"]
+
+          entity = json.loads((bp / "entities/the_watcher.json").read_text())
+          client = json.loads((rp / "entity/the_watcher.entity.json").read_text())
+          geometry = json.loads((rp / "models/entity/the_watcher.geo.json").read_text())
+          assert entity["minecraft:entity"]["description"]["identifier"] == "theunseen:watcher"
+          assert client["minecraft:client_entity"]["description"]["identifier"] == "theunseen:watcher"
+          assert geometry["minecraft:geometry"][0]["description"]["identifier"] == "geometry.theunseen.watcher"
+
+          texture = rp / "textures/entity/the_watcher.png"
+          assert texture.read_bytes().startswith(bytes([137, 80, 78, 71, 13, 10, 26, 10]))
+          print("Manifest, entity references, and PNG signature checks passed.")
+          PY
+
+      - name: Package Behavior Pack
+        run: |
+          cd THE_UNSEEN_BP
+          zip -qr ../THE_UNSEEN_BP.mcpack .
+
+      - name: Package Resource Pack
+        run: |
+          cd THE_UNSEEN_RP
+          zip -qr ../THE_UNSEEN_RP.mcpack .
+
+      - name: Package combined add-on
+        run: |
+          zip -q THE_UNSEEN.mcaddon THE_UNSEEN_BP.mcpack THE_UNSEEN_RP.mcpack
+
+      - name: Upload installable packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE_UNSEEN-Bedrock-26.70
+          path: |
+            THE_UNSEEN.mcaddon
+            THE_UNSEEN_BP.mcpack
+            THE_UNSEEN_RP.mcpack
+          if-no-files-found: error
+          retention-days: 30
