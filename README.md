@@ -45,3 +45,21 @@ The manifests use stable `format_version: 2` and `min_engine_version: [1, 26, 70
 ## License
 
 The project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## First entity: The Watcher
+
+The initial Watcher asset set is now included:
+
+- Behavior definition: `THE_UNSEEN_BP/entities/the_watcher.json`
+- Spawn rules: `THE_UNSEEN_BP/spawn_rules/the_watcher.json` (natural spawning is intentionally disabled for this first test)
+- Client entity, geometry, render controller, and PNG texture in `THE_UNSEEN_RP/`
+- English display name and spawn-egg label
+
+For a controlled test world, activate both packs and use:
+
+```mcfunction
+/summon theunseen:watcher
+```
+
+The Watcher currently has a passive, look-at-player behavior and no attack behavior. Its appearance and in-game behavior still need testing in Bedrock 1.26.70; this repository update is not a verified game test.
+
