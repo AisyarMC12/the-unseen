@@ -1,0 +1,22 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "THE UNSEEN - Resources",
+    "description": "Textures, models, animations, sounds, and visual assets for THE UNSEEN.",
+    "uuid": "b9d90a91-4b89-4424-88d4-54a1a3c1efa6",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {
+      "description": "THE UNSEEN resource assets module.",
+      "type": "resources",
+      "uuid": "261cf796-6e28-4087-ba8c-6946f9d6e923",
+      "version": [1, 0, 0]
+    }
+  ],
+  "metadata": {
+    "authors": ["AisyarMC12"],
+    "license": "MIT"
+  }
+}
