@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "theunseen:watcher",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/the_watcher"
+      },
+      "geometry": {
+        "default": "geometry.theunseen.watcher"
+      },
+      "render_controllers": [
+        "controller.render.theunseen.watcher"
+      ],
+      "spawn_egg": {
+        "base_color": "#17171D",
+        "overlay_color": "#D8B56A"
+      }
+    }
+  }
+}

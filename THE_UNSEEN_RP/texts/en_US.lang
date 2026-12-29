@@ -1,2 +1,4 @@
 pack.name=THE UNSEEN - Resources
 pack.description=Atmosphere and assets for THE UNSEEN horror add-on.
+entity.theunseen:watcher.name=The Watcher
+item.spawn_egg.entity.theunseen:watcher.name=Spawn The Watcher
