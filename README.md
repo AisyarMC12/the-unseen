@@ -22,7 +22,7 @@ Keep pack UUIDs stable between updates and increase pack versions when publishin
 The first entity is a tall, narrow humanoid with a pale, expressionless face, dim amber eyes, long arms, and a dark weathered texture.
 
 - Behavior: passive look-at-player behavior; no attack behavior.
-- Natural spawning: disabled for the initial controlled test.
+- Natural spawning: enabled at low frequency in dark surface areas (light level 0–7) and completely dark underground areas; Easy, Normal, or Hard difficulty only. Spawn groups are limited to one Watcher, with a local density cap of one.
 - Summon command:
 
 ```mcfunction
@@ -36,8 +36,8 @@ The revised geometry and texture are designed for a low-cost, block-style appear
 1. Back up a test world.
 2. Import the generated `THE_UNSEEN.mcaddon` or install both `.mcpack` files.
 3. Activate **THE UNSEEN - Resources** and **THE UNSEEN - Behavior**.
-4. Enter the test world and run the summon command above.
-5. Check the entity's model, face, texture alignment, scale, and spawn egg.
+4. Explore dark areas at night and underground on Easy, Normal, or Hard to wait for a rare natural encounter. You can still use the summon command above for a direct visual test.
+5. Check the entity's model, face, texture alignment, scale, spawn egg, and natural spawn behavior.
 
 ## Compatibility and testing
 
