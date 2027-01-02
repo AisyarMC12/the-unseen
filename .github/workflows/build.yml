@@ -2,10 +2,11 @@ name: Build THE UNSEEN
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview/the-unseen-abyss]
     paths:
       - "THE_UNSEEN_BP/**"
       - "THE_UNSEEN_RP/**"
+      - "docs/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
