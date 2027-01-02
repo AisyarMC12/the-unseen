@@ -4,25 +4,43 @@
     "name": "THE UNSEEN - Behavior",
     "description": "Gameplay, events, and entity behavior for THE UNSEEN horror add-on.",
     "uuid": "7c6b7d15-91f8-4f7e-83c2-b0a51e42a4a2",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 70]
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
   },
   "modules": [
     {
       "description": "THE UNSEEN behavior data module.",
       "type": "data",
       "uuid": "5610fd6a-17be-4ae7-bf20-e73d3e243de6",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        0,
+        1
+      ]
     }
   ],
   "dependencies": [
     {
       "uuid": "b9d90a91-4b89-4424-88d4-54a1a3c1efa6",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        0,
+        0
+      ]
     }
   ],
   "metadata": {
-    "authors": ["AisyarMC12"],
+    "authors": [
+      "AisyarMC12"
+    ],
     "license": "MIT"
   }
 }
