@@ -31,6 +31,12 @@ The first entity is a tall, narrow humanoid with a pale, expressionless face, di
 
 The revised geometry and texture are designed for a low-cost, block-style appearance. They have passed repository-level file checks only; the model, UV layout, and appearance still require an in-game test.
 
+### Pengusir (first crafting item)
+
+- Custom item identifier: `theunseen:pengusir`.
+- Shaped crafting recipe at a crafting table: one iron ingot above one coal above one stick.
+- The item is currently added as the foundation for the day-9 survival mechanic. Holding it does **not** protect players from The Watcher yet; the hunt/protection script still needs to be implemented and tested.
+
 ## First import and test
 
 1. Back up a test world.
