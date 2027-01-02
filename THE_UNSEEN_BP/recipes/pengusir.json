@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "theunseen:pengusir"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "I",
+      "C",
+      "S"
+    ],
+    "key": {
+      "I": { "item": "minecraft:iron_ingot" },
+      "C": { "item": "minecraft:coal" },
+      "S": { "item": "minecraft:stick" }
+    },
+    "result": {
+      "item": "theunseen:pengusir",
+      "count": 1
+    }
+  }
+}
