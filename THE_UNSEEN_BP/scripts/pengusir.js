@@ -1,4 +1,4 @@
-import { EquipmentSlot, EntityComponentTypes } from "@minecraft/server";
+import { EquipmentSlot, EntityComponentTypes, world } from "@minecraft/server";
 
 export const PENGUSIR_ID = "theunseen:pengusir";
 export const PENGUSIR_LIFETIME_TICKS = 24000;
@@ -11,7 +11,7 @@ export function getPengusirStatus(player) {
   const heldItem = equippable.getEquipment(EquipmentSlot.Mainhand);
   if (!heldItem || heldItem.typeId !== PENGUSIR_ID) return "not-held";
 
-  const now = player.dimension.world.getAbsoluteTime();
+  const now = world.getAbsoluteTime();
   let expiresAt = heldItem.getDynamicProperty(EXPIRES_AT_KEY);
 
   // The one-day timer starts the first time this individual item is held.
