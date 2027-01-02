@@ -36,7 +36,7 @@ The revised geometry and texture are designed for a low-cost, block-style appear
 - Custom item identifier: `theunseen:pengusir`.
 - Shaped crafting recipe at a crafting table: one iron ingot above one coal above one stick.
 - Shaped crafting recipe at a crafting table: one iron ingot, one coal, and one stick in a vertical column.
-- Its one-day timer starts the first time the individual item is held in the main hand. It lasts 24,000 world ticks (one Minecraft day), including while put away or while the player is offline.
+- Its one-day timer starts the first time the individual item is held in the main hand. It lasts 24,000 world ticks (one Minecraft day), including while put away, as long as the world is running and its game time advances.
 - When expired, it is removed from the main hand the next time it is checked.
 - The timer is implemented with item dynamic properties and the stable `@minecraft/server` 2.8.0 API. The Watcher protection and day-9 hunt behavior are still separate features and are not implemented by this timer script.
 
